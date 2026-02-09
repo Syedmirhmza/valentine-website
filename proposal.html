@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You Marry Me 💍</title>
+
+<style>
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(135deg,#ff758c,#ff7eb3);
+ font-family:Arial;
+ overflow:hidden;
+}
+
+/* Envelope */
+.wrapper{position:relative;cursor:pointer;}
+
+.envelope{
+ width:320px;
+ height:220px;
+ background:#ff4e50;
+}
+
+.flap{
+ position:absolute;
+ width:0;height:0;
+ border-left:160px solid transparent;
+ border-right:160px solid transparent;
+ border-bottom:110px solid #ff6f61;
+ top:-110px;
+ transform-origin:bottom;
+ transition:.6s;
+}
+
+.letter{
+ position:absolute;
+ width:280px;
+ height:200px;
+ background:white;
+ top:10px;left:20px;
+ border-radius:10px;
+ padding:20px;
+ text-align:center;
+ transform:translateY(0);
+ transition:.6s;
+ z-index:-1;
+}
+
+.open .flap{transform:rotateX(180deg);}
+.open .letter{
+ transform:translateY(-140px);
+ z-index:2;
+}
+
+button{
+ padding:10px 20px;
+ border:none;
+ background:#ff4e50;
+ color:white;
+ border-radius:10px;
+ cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" onclick="openEnv()">
+
+ <div class="flap"></div>
+ <div class="envelope"></div>
+
+ <div class="letter">
+   <h2>Will You Marry Me? 💍</h2>
+   <p>You are my forever ❤️</p>
+   <button onclick="yes()">I Said Yes 😍</button>
+ </div>
+
+</div>
+
+<script>
+function openEnv(){
+ document.querySelector(".wrapper")
+ .classList.toggle("open");
+}
+
+function yes(){
+ alert("Yayyy! She Said YES ❤️💍🎉");
+}
+</script>
+
+</body>
+</html>
